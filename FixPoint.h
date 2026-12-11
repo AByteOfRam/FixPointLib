@@ -2,6 +2,8 @@
 #define FIX_H
 
 #include <stdint.h>
+#include <stdbool.h>
+
 //unsigned types
 typedef enum {
     SHIFT_LEFT,
@@ -45,28 +47,33 @@ typedef union sf32{
 } sf32;
 
 //Float to fix
+/*  For more context:
+    static is basicly a variable or function only for one .c, in a header, every one has there own copy of the function.
+    inline is a compiler thing where instead of making a jump it instead buts the machine code directly, mostly works with staic i think 
+*/
+
 //unsigned
 static inline uf16 float_to_uf16(float value) {
     uf16 result;
-    result.raw = value * 256.0f;
+    result.raw = (uint16_t)(value * 256.0f);
     return result;
 }
 
-static inline uf32 float_to_uf16(float value) {
+static inline uf32 float_to_uf32(float value) {
     uf32 result;
-    result.raw = value * 256.0f;
+    result.raw = (uint32_t)(value * 256.0f);
     return result;
 }
 //signed
 static inline sf16 float_to_sf16(float value) {
     sf16 result;
-    result.raw = value * 256.0f;
+    result.raw = (int16_t)(value * 256.0f);
     return result;
 }
 
-static inline sf32 float_to_sf16(float value) {
+static inline sf32 float_to_sf32(float value) {
     sf32 result;
-    result.raw = value * 65535.0f;
+    result.raw = (int32_t)(value * 65535.0f);
     return result;
 }
 //Fix to float
@@ -81,33 +88,170 @@ static inline float uf32_to_float(uf32 value) {
     return result;
 }
 //Bitshift
-static inline sf16 sf16_bitshift(sf16 *value, BITWISE option, uint8_t bitvalue) {
-    switch (option) {
-        case SHIFT_LEFT: {
-            value->parts.frac <<= bitvalue;
-            break;
+static inline void uf16_bitoperation(uf16 *value, BITWISE option, uint8_t bitvalue, bool UseFrac) {
+    if (UseFrac) {
+        switch (option) {
+            case SHIFT_LEFT: {
+                uint8_t result = value->parts.frac;
+                result <<= bitvalue;
+                value->parts.frac = result;
+                break;
+            }
+            case SHIFT_RIGHT: {
+                uint8_t result = value->parts.frac;
+                result >>= bitvalue;
+                value->parts.frac = result;
+                break;
+            }
+            case BIT_AND: {
+                uint8_t result = value->parts.frac;
+                result &= bitvalue;
+                value->parts.frac = result;
+                break;
+            }
+            case BIT_NOT: {
+                uint8_t result = value->parts.frac;
+                result = ~ bitvalue;
+                value->parts.frac = result;
+                break;
+            }
+            case BIT_OR: {
+                uint8_t result = value->parts.frac;
+                result |= bitvalue;
+                value->parts.frac = result;
+                break;
+            }
+            case BIT_XOR: {
+                uint8_t result = value->parts.frac;
+                result ^= bitvalue;
+                value->parts.frac = result;
+                break;
+            }
         }
-        case SHIFT_RIGHT: {
-            value->parts.frac >>= bitvalue;
-            break;
+    }
+    else {
+        switch (option) {
+            case SHIFT_LEFT: {
+                uint8_t result = value->parts.frac;
+                result <<= bitvalue;
+                value->parts.frac = result;
+                break;
+            }
+            case SHIFT_RIGHT: {
+                uint8_t result = value->parts.frac;
+                result >>= bitvalue;
+                value->parts.frac = result;
+                break;
+            }
+            case BIT_AND: {
+                uint8_t result = value->parts.frac;
+                result &= bitvalue;
+                value->parts.frac = result;
+                break;
+            }
+            case BIT_NOT: {
+                uint8_t result = value->parts.frac;
+                result = ~ bitvalue;
+                value->parts.frac = result;
+                break;
+            }
+            case BIT_OR: {
+                uint8_t result = value->parts.frac;
+                result |= bitvalue;
+                value->parts.frac = result;
+                break;
+            }
+            case BIT_XOR: {
+                uint8_t result = value->parts.frac;
+                result ^= bitvalue;
+                value->parts.frac = result;
+                break;
+            }
         }
-        case BIT_AND: {
-            value->parts.frac &= bitvalue;
-            break;
-        }
-        case BIT_NOT: {
-            value->parts.frac = ~ bitvalue; //test later
-            break;
-        }
-        case BIT_OR: {
-            value->parts.frac |= bitvalue;
-            break;
-        }
-        case BIT_XOR: {
-            value->parts.frac ^= bitvalue;
-            break;
-        }
-
     }
 };
+
+static inline void uf32_bitoperation(uf32 *value, BITWISE option, uint16_t bitvalue, bool UseFrac) {
+    if (UseFrac) {
+        switch (option) {
+            case SHIFT_LEFT: {
+                uint16_t result = value->parts.frac;
+                result <<= bitvalue;
+                value->parts.frac = result;
+                break;
+            }
+            case SHIFT_RIGHT: {
+                uint16_t result = value->parts.frac;
+                result >>= bitvalue;
+                value->parts.frac = result;
+                break;
+            }
+            case BIT_AND: {
+                uint16_t result = value->parts.frac;
+                result &= bitvalue;
+                value->parts.frac = result;
+                break;
+            }
+            case BIT_NOT: {
+                uint16_t result = value->parts.frac;
+                result = ~ bitvalue;
+                value->parts.frac = result;
+                break;
+            }
+            case BIT_OR: {
+                uint16_t result = value->parts.frac;
+                result |= bitvalue;
+                value->parts.frac = result;
+                break;
+            }
+            case BIT_XOR: {
+                uint16_t result = value->parts.frac;
+                result ^= bitvalue;
+                value->parts.frac = result;
+                break;
+            }
+        }
+    }
+    else {
+        switch (option) {
+            case SHIFT_LEFT: {
+                uint16_t result = value->parts.frac;
+                result <<= bitvalue;
+                value->parts.frac = result;
+                break;
+            }
+            case SHIFT_RIGHT: {
+                uint16_t result = value->parts.frac;
+                result >>= bitvalue;
+                value->parts.frac = result;
+                break;
+            }
+            case BIT_AND: {
+                uint16_t result = value->parts.frac;
+                result &= bitvalue;
+                value->parts.frac = result;
+                break;
+            }
+            case BIT_NOT: {
+                uint16_t result = value->parts.frac;
+                result = ~ bitvalue;
+                value->parts.frac = result;
+                break;
+            }
+            case BIT_OR: {
+                uint16_t result = value->parts.frac;
+                result |= bitvalue;
+                value->parts.frac = result;
+                break;
+            }
+            case BIT_XOR: {
+                uint16_t result = value->parts.frac;
+                result ^= bitvalue;
+                value->parts.frac = result;
+                break;
+            }
+        }
+    }
+};
+
 #endif
