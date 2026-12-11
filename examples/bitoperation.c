@@ -10,7 +10,7 @@ int main(void) {
     value2.parts.frac = 65535;
     uf32_bitoperation(&value2, BIT_NOT, 0xFFFF, true);
     printf("%d\n", value2.raw);
-    //uf32 wont be showcased as there praticly the same
+    //uf32 wont be showcased as there praticly the same...
     //XOR
     value.parts.frac++;
     uf16_bitoperation(&value, BIT_XOR, 0xFF, true);
