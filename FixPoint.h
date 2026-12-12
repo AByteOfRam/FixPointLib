@@ -253,5 +253,33 @@ static inline void uf32_bitoperation(uf32 *value, BITWISE option, uint16_t bitva
         }
     }
 };
-
+static inline uf16 uf16_multiplacation(uf16 value, uint16_t value2) {
+    uint32_t step = (value.raw * value2) >> 8;
+    uf16 result = { .raw = (uint16_t)step};
+    return result;
+}
+static inline uf32 uf32_multiplication(uf32 value, uint32_t value2) {
+    uint64_t step = (value.raw * value2) >> 16;
+    uf32 result = { .raw = (uint32_t)step};
+    return result;
+}
+static inline sf16 sf16_multiplication(sf16 value, int16_t value2) {
+    int32_t temp = (value.raw * value2);
+    uint32_t step = (uint32_t)temp >> 8; //idk how it works in detail but it works ;)
+    temp = (int32_t)step;
+    sf16 result = { .raw = (int16_t)temp}; 
+    return result;
+}
+static inline sf32 sf32_multiplication(sf16 value, int16_t value2) {
+    int64_t temp = (value.raw * value2);
+    uint64_t step = (uint32_t)temp >> 16; //gotta learn typecast i guess before it breaks my neck
+    temp = (int64_t)step;
+    sf32 result = { .raw = (int32_t)temp};
+    return result;
+}
+static inline uf16 uf16_division(uf16 value, uint16_t value2) {
+    uint32_t step = (value.raw / value2) << 8;
+    uf16 result = { .raw = (uint16_t)step};
+    return result;
+}
 #endif
