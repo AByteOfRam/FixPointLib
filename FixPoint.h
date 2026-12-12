@@ -278,7 +278,7 @@ static inline sf32 sf32_multiplication(sf16 value, int16_t value2) {
     return result;
 }
 static inline uf16 uf16_division(uf16 value, uint16_t value2) {
-    uint32_t step = (value.raw / value2) << 8;
+    uint32_t step = (value.raw << 8) / value2;
     uf16 result = { .raw = (uint16_t)step};
     return result;
 }
