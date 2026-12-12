@@ -12,5 +12,8 @@ int main(void) {
     value.raw = 4;
     value = uf16_division(value, 512);
     printf("%d\n", value.raw);
+    value2.raw = 4;
+    value2 = sf16_division(value2, -256);
+    printf("%d\n", value2.raw);
     return 0;
 }

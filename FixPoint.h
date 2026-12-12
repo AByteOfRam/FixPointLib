@@ -282,4 +282,21 @@ static inline uf16 uf16_division(uf16 value, uint16_t value2) {
     uf16 result = { .raw = (uint16_t)step};
     return result;
 }
+static inline uf32 uf32_division(uf32 value, uint32_t value2) {
+    uint64_t step = (value.raw << 16) / value2;
+    uf32 result = { .raw = (uint32_t)step};
+    return result;
+}
+static inline sf16 sf16_division(sf16 value, int16_t value2) {
+    uint32_t step = (uint32_t)value.raw << 8;
+    value.raw = (int32_t)step / value2;
+    sf16 result = { .raw = (int16_t)value.raw};
+    return result;
+}
+static inline sf32 sf32_division(sf32 value, int16_t value2) {
+    uint64_t step = (uint64_t)value.raw << 8;
+    value.raw = (int64_t)step / value2;
+    sf32 result = { .raw = (int32_t)value.raw};
+    return result;
+}
 #endif
